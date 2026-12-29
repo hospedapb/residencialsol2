@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Configurações para parecer um App nativo no celular -->
+    <meta name="theme-color" content="#fff7ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sol Moreno">
+    <title>Hospeda PB - Residencial Sol 2</title>
+    
+    <!-- Google Fonts (Inter) & Material Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#EA580C', // Laranja solar vibrante
+                            light: '#FB923C',
+                            dark: '#C2410C',
+                            soft: '#FFF7ED',
+                        }
+                    },
+                    animation: {
+                        'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fundo claro e ensolarado com a foto do residencial bem suave ao fundo */
+        body {
+            background-color: #FFFBF7;
+            background-image: 
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.78) 0%, rgba(255, 247, 237, 0.88) 45%, rgba(255, 255, 255, 0.96) 100%),
+                url('https://i.imgur.com/2L0q9wj.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans text-zinc-800 min-h-screen flex flex-col items-center justify-between overflow-x-hidden antialiased selection:bg-brand selection:text-white">
+
+    <!-- Cabeçalho Claro -->
+    <header class="text-center mt-12 px-6 animate-fade-in">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-orange-100 text-xs font-bold text-brand tracking-wider uppercase mb-4 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Guia do Hóspede
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
+            Residencial Sol 2
+        </h1>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 mt-1.5">
+            Carapibus • Paraíba
+        </p>
+    </header>
+
+    <!-- Grid de Aplicativos (Visual Light & Clean) -->
+    <main class="w-full max-w-sm px-6 my-8 pb-28">
+        <div class="grid grid-cols-3 gap-x-4 gap-y-6">
+            
+            <!-- Bem-Vindo -->
+            <button onclick="openApp('welcome')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-white/95 backdrop-blur-md flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.18)] border border-orange-100/80 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-brand">home</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">Bem-Vindo</span>
+            </button>
+
+            <!-- Chegar -->
+            <button onclick="openApp('direcao')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-white/95 backdrop-blur-md flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.18)] border border-orange-100/80 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-brand">near_me</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">Chegar</span>
+            </button>
+
+            <!-- Check-in -->
+            <button onclick="openApp('checkin')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-white/95 backdrop-blur-md flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.18)] border border-orange-100/80 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-brand">vpn_key</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">Check-in</span>
+            </button>
+
+            <!-- Regras -->
+            <button onclick="openApp('regras')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-white/95 backdrop-blur-md flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.18)] border border-orange-100/80 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-brand">assignment</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">Regras</span>
+            </button>
+
+            <!-- Wi-Fi -->
+            <button onclick="openApp('wifi')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-white/95 backdrop-blur-md flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.18)] border border-orange-100/80 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-brand">wifi</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">WI-FI</span>
+            </button>
+
+            <!-- Restaurantes -->
+            <button onclick="openApp('gastronomia')" class="group flex flex-col items-center focus:outline-none">
+                <div class="w-[76px] h-[76px] rounded-[24px] bg-gradient-to-br from-brand-light to-brand flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(234,88,12,0.45)] border border-white/40 transition-all duration-200 group-hover:-translate-y-1 group-active:scale-90">
+                    <span class="material-icons text-[34px] text-white">restaurant</span>
+                </div>
+                <span class="mt-2.5 text-[13px] font-semibold text-zinc-700">Restaurantes</span>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- Dock Inferior Claro -->
+    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
+        <div class="flex items-center gap-5 px-5 py-3 rounded-full bg-white/85 backdrop-blur-xl border border-zinc-200/80 shadow-[0_12px_35px_rgba(0,0,0,0.08)]">
+            <a href="https://wa.me/5583987382025" target="_blank" aria-label="WhatsApp"
+               class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-tr from-[#128C7E] to-[#25D366] flex items-center justify-center shadow-md transition-transform duration-200 hover:scale-105 active:scale-90">
+                <span class="material-icons text-[26px] text-white">chat</span>
+            </a>
+            <a href="https://www.instagram.com/hospedapb" target="_blank" aria-label="Instagram"
+               class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shadow-md transition-transform duration-200 hover:scale-105 active:scale-90">
+                <span class="material-icons text-[26px] text-white">camera_alt</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Modal Overlay (Estilo Bottom Sheet de App) -->
+    <div id="modal-overlay" onclick="handleBackdropClick(event)"
+         class="hidden fixed inset-0 z-50 bg-zinc-900/35 backdrop-blur-sm overflow-y-auto animate-fade-in">
+        <div class="min-h-screen sm:min-h-0 sm:my-8 flex items-end sm:items-center justify-center sm:px-4">
+            <div id="modal-card" class="w-full max-w-lg bg-white text-zinc-900 rounded-t-[28px] sm:rounded-[28px] shadow-2xl overflow-hidden animate-slide-up">
+                
+                <!-- Barra Superior do Modal -->
+                <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 backdrop-blur-md border-b border-zinc-100">
+                    <span id="modal-tag" class="text-xs font-bold uppercase tracking-wider text-zinc-400">Residencial Sol 2</span>
+                    <button onclick="closeApp()" 
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-orange-50 text-brand font-bold text-sm hover:bg-orange-100 transition-colors active:scale-95">
+                        Fechar
+                        <span class="material-icons text-[18px]">close</span>
+                    </button>
+                </div>
+
+                <!-- Conteúdo Dinâmico -->
+                <div id="app-body" class="p-6 max-h-[78vh] sm:max-h-[72vh] overflow-y-auto"></div>
+
+                <!-- Rodapé do Modal -->
+                <div class="px-6 py-4 bg-zinc-50 border-t border-zinc-100 flex justify-end">
+                    <button onclick="closeApp()" 
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-brand text-white font-bold text-sm shadow-sm hover:bg-brand-dark transition-all active:scale-95">
+                        <span class="material-icons text-[18px]">arrow_back</span>
+                        Voltar ao Início
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            welcome: {
+                tag: 'Boas-vindas',
+                html: `
+                    <h2 class="text-2xl font-extrabold text-zinc-900 mb-2">Olá, Hóspede!</h2>
+                    <p class="text-zinc-600 leading-relaxed mb-5">
+                        Seja muito bem-vindo ao <strong class="text-brand">Residencial Sol 2</strong>. Preparamos este guia rápido para que você aproveite cada momento da sua estadia em Carapibus!
+                    </p>
+                    <div class="overflow-hidden rounded-2xl shadow-sm border border-zinc-100">
+                        <img src="https://i.imgur.com/2L0q9wj.jpeg" 
+                             onerror="this.src='https://placehold.co/600x360/FFF7ED/EA580C?text=Residencial+Sol+2'" 
+                             alt="Residencial Sol 2" class="w-full h-56 object-cover">
+                    </div>
+                `
+            },
+
+            direcao: {
+                tag: 'Como Chegar',
+                html: `
+                    <h2 class="text-2xl font-extrabold text-zinc-900 mb-3">Localização</h2>
+                    <div class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-orange-50 border border-orange-100 mb-4">
+                        <span class="material-icons text-brand mt-0.5">location_on</span>
+                        <div>
+                            <p class="font-bold text-zinc-900 text-sm">Residencial Sol Moreno 2</p>
+                            <p class="text-zinc-600 text-sm">Av. Beira Mar - Praia de Carapibus, Conde - PB</p>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-sm border border-zinc-200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.47759893653!2d-34.80260828984313!3d-7.300115271732223!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7acbf4407946c33%3A0x4cd2a2842e9e3216!2sResidencial%20Sol%20Moreno!5e0!3m2!1spt-BR!2sbr!4v1773862041351!5m2!1spt-BR!2sbr" 
+                                width="100%" height="340" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                `
+            },
+
+            checkin: {
+                tag: 'Horários',
+                html: `
+                    <h2 class="text-2xl font-extrabold text-zinc-900 mb-4">Check-in e Check-out</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-brand">
+                                <span class="material-icons text-2xl">login</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Entrada (Check-in)</p>
+                                <p class="text-lg font-extrabold text-zinc-900">A partir das 14:00h</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-brand">
+                                <span class="material-icons text-2xl">logout</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Saída (Check-out)</p>
+                                <p class="text-lg font-extrabold text-zinc-900">Até as 12:00h</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-orange-50 border border-orange-100 text-zinc-700 text-sm">
+                            <span class="material-icons text-brand mt-0.5">info</span>
+                            <p><strong class="text-zinc-900">Atenção:</strong> Comunique sua saída pelo WhatsApp para organizarmos a entrega das chaves.</p>
+                        </div>
+                    </div>
+                `
+            },
+
+            regras: {
+                tag: 'Convivência',
+                html: `
+                    <h2 class="text-2xl font-extrabold text-zinc-900 mb-4">Regras da Casa</h2>
+                    <ul class="space-y-2.5">
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <span class="material-icons text-brand">groups</span>
+                            <span class="text-zinc-700 font-medium">Capacidade máxima: <strong class="text-zinc-900">06 pessoas</strong>.</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <span class="material-icons text-brand">volume_off</span>
+                            <span class="text-zinc-700 font-medium">Proibido som alto e visitas externas.</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <span class="material-icons text-brand">badge</span>
+                            <span class="text-zinc-700 font-medium">Uso obrigatório de pulseiras de identificação.</span>
+                        </li>
+                        <li class="flex items-center gap-3.5 p-4 rounded-2xl bg-zinc-50 border border-zinc-100">
+                            <span class="material-icons text-brand">pool</span>
+                            <span class="text-zinc-700 font-medium">Piscina liberada até as <strong class="text-zinc-900">20:00h</strong>.</span>
+                        </li>
+                    </ul>
+                `
+            },
+
+            wifi: {
+                tag: 'Internet',
+                html: `
+                    <div class="text-center py-4">
+                        <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-orange-50 flex items-center justify-center border border-orange-100">
+                            <span class="material-icons text-5xl text-brand">wifi</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-zinc-900">Conexão WI-FI</h3>
+                        <p class="text-sm text-zinc-500 mt-1 mb-6">Rede de Fibra Ótica • Toque para copiar</p>
+                        
+                        <button onclick="copyWifi('123456789')" 
+                                class="w-full p-5 rounded-2xl bg-orange-50/70 border-2 border-dashed border-brand hover:bg-orange-100/70 transition-colors active:scale-95 group">
+                            <span class="block text-3xl font-extrabold tracking-widest text-brand">123456789</span>
+                            <span id="copy-feedback" class="inline-flex items-center gap-1 mt-2 text-xs font-bold uppercase tracking-wider text-zinc-500 group-hover:text-brand">
+                                <span class="material-icons text-[16px]">content_copy</span> Copiar senha
+                            </span>
+                        </button>
+                    </div>
+                `
+            },
+
+            gastronomia: {
+                tag: 'Dicas Locais',
+                html: `
+                    <h2 class="text-2xl font-extrabold text-zinc-900 mb-4">Gastronomia e Lazer</h2>
+                    <div class="space-y-2.5">
+                        ${[
+                            { name: 'Casa de Taipa Tambaba', user: '@casa_de_taipa_tambaba_', url: 'https://www.instagram.com/casa_de_taipa_tambaba_' },
+                            { name: 'La Caravella Pizzeria', user: '@lacaravella.pizzeria', url: 'https://www.instagram.com/lacaravella.pizzeria' },
+                            { name: 'Taba Grill Mirante', user: '@tabagrillmirante', url: 'https://www.instagram.com/tabagrillmirante/' },
+                            { name: 'Restaurante Brasilândia', user: '@restaurantebrasilandia', url: 'https://www.instagram.com/restaurantebrasilandia/' },
+                            { name: 'Carpe Diem Burger', user: '@carpediemburgerartesanal', url: 'https://www.instagram.com/carpediemburgerartesanal/' },
+                            { name: 'Iguu Turismo', user: '@iguuturismo', url: 'https://www.instagram.com/iguuturismo' },
+                            { name: 'Turek Grelhados Bar', user: '@turek.grelhados.bar', url: 'https://www.instagram.com/turek.grelhados.bar/' },
+                            { name: 'Quiosque do Jhony', user: '@quiosquedojhony', url: 'https://www.instagram.com/quiosquedojhony/' }
+                        ].map(item => `
+                            <a href="${item.url}" target="_blank" 
+                               class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-50 border border-zinc-100 hover:border-orange-200 hover:bg-orange-50/50 transition-colors group">
+                                <div>
+                                    <p class="font-bold text-zinc-900 text-[15px]">${item.name}</p>
+                                    <p class="text-brand font-semibold text-xs mt-0.5">${item.user}</p>
+                                </div>
+                                <span class="material-icons text-zinc-300 group-hover:text-brand group-hover:translate-x-0.5 transition-all">open_in_new</span>
+                            </a>
+                        `).join('')}
+                    </div>
+                `
+            }
+        };
+
+        const overlay = document.getElementById('modal-overlay');
+        const appBody = document.getElementById('app-body');
+        const modalTag = document.getElementById('modal-tag');
+
+        function openApp(app) {
+            const data = content[app];
+            modalTag.textContent = data.tag;
+            appBody.innerHTML = data.html;
+            overlay.classList.remove('hidden');
+            overlay.scrollTo(0, 0);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeApp() {
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === overlay || e.target === overlay.firstElementChild) {
+                closeApp();
+            }
+        }
+
+        // Usa execCommand('copy') para garantir funcionamento em qualquer navegador/iframe
+        function copyWifi(password) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = password;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const feedback = document.getElementById('copy-feedback');
+                if (feedback) {
+                    feedback.innerHTML = '<span class="material-icons text-[16px] text-emerald-600">check</span> <span class="text-emerald-600">Senha copiada!</span>';
+                    setTimeout(() => {
+                        feedback.innerHTML = '<span class="material-icons text-[16px]">content_copy</span> Copiar senha';
+                    }, 2200);
+                }
+            } catch (err) {
+                console.error('Erro ao copiar senha:', err);
+            }
+        }
+    </script>
+</body>
+</html>
